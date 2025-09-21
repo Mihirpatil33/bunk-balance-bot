@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunk Balance</title>
+</head>
+<body>
+    <div id="login-card">
+        <h3>ERP Login</h3>
+        <form method="POST" action="/">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+            <br><br>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            <br><br>
+
+            <button type="submit">Check Bunk Balance</button>
+        </form>
+    </div>
+
+    {% if result %}
+        <div id="results">
+            <h3>Your Bunk Balance</h3>
+            <ul>
+                {% for subject in result %}
+                    <li>
+                        {{ subject['code'] }} — {{ subject['percent'] }}% — Can bunk {{ subject['can_bunk'] }} more
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>
